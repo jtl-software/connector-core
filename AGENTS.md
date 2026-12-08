@@ -1,6 +1,6 @@
 # AGENTS.md — connector-core (jtl/connector)
 
-Root guide for agents working in this repository. Nested `CLAUDE.md` files exist in each
+Root guide for agents working in this repository. Nested `AGENTS.md` files exist in each
 meaningful `src/` subsystem and in `tests/`; they are loaded automatically when you work in
 that subtree and refine the rules below with directory-specific detail.
 
@@ -85,7 +85,7 @@ JTL-Wawi ──▶ Application (src/Application)
 
 Supporting subsystems: `Definition` (protocol constants/enums), `Event` (dispatcher payloads),
 `Config`, `Session`, `Authentication`, `Checksum`, `Linker`, `Mapper`, `SyncError`, `Error`,
-`Logger`, `Subscriber`, `Utilities`. See `src/CLAUDE.md` for the full code map.
+`Logger`, `Subscriber`, `Utilities`. See `src/AGENTS.md` for the full code map.
 
 **Endpoint extension points** (what a consuming package implements): `ConnectorInterface`
 (`src/Connector`), controllers (`src/Controller` interfaces), `PrimaryKeyMapperInterface`
@@ -100,14 +100,14 @@ Supporting subsystems: `Definition` (protocol constants/enums), `Event` (dispatc
   update `CHANGELOG.md`.
 - **Protocol models are the wire format.** Field names, `#[Serializer\SerializedName]`, and
   types must match what JTL-Wawi sends/expects. Do not rename or restructure without protocol
-  justification. See `src/Model/CLAUDE.md`.
+  justification. See `src/Model/AGENTS.md`.
 - **CHANGELOG.md** follows the existing style — add an entry for any behavioural or API change.
 - **Repo hygiene**: never commit IDE/OS cruft — `.idea`, `.code`, or `.DS_Store` files
   (outside `vendor/`) must not be committed.
 - **Bundled sub-packages**: `src/dbc` and `src/mapping-tables` originate from the separate
   packages `jtl/connector-dbc` and `jtl/connector-mapping-tables`, but core 6 ships its own
   DBAL 4 port of both, while the standalone packages are still DBAL 2. `composer.json` declares
-  `conflict` with them. Never re-sync from upstream; see their local `CLAUDE.md` before editing.
+  `conflict` with them. Never re-sync from upstream; see their local `AGENTS.md` before editing.
 - **Before finishing any change**: run `composer phpcs:fix`, then `composer analyse` and
   `composer tests`, and report the actual results.
 
